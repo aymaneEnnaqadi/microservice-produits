@@ -6,6 +6,8 @@
 
 ## Français
 
+[Six produits en base, trois dans la réponse HTTP · Architecture et choix techniques](ARCHITECTURE.md#français)
+
 Cette API REST utilise Spring Boot, Spring Data JPA et H2. Au démarrage, elle récupère sa configuration auprès de Spring Cloud Config et ajoute six produits dans une base en mémoire.
 
 ### Lancer le projet
@@ -34,6 +36,8 @@ La première renvoie la liste limitée par `mes-configs.limitDeProduits`. La deu
 Le tag [local-config](https://github.com/aymaneEnnaqadi/microservice-produits/tree/local-config) conserve les paramètres locaux avant la migration. Pour exécuter cette version sans serveur, ajoutez `--spring.cloud.config.enabled=false` aux arguments de l’application.
 
 ## English
+
+[Six products in the database, three in the HTTP response · Architecture and design decisions](ARCHITECTURE.md#english)
 
 This REST API uses Spring Boot, Spring Data JPA and H2. At startup, it loads its settings from Spring Cloud Config and inserts six products into an in-memory database.
 
