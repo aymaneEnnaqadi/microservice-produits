@@ -10,6 +10,16 @@
 
 Cette API REST utilise Spring Boot, Spring Data JPA et H2. Au démarrage, elle récupère sa configuration auprès de Spring Cloud Config et ajoute six produits dans une base en mémoire.
 
+### TP 2.2 · Actualisation à chaud
+
+Avec les deux services en marche, modifiez la limite dans le dépôt de configuration et vérifiez sa nouvelle valeur sur le serveur. Sans redémarrer le client, exécutez les commandes ci-dessous. Comparez le nombre de produits avant et après le POST. Une réponse `[]` indique que la requête ne signale aucune clé modifiée.
+
+```sh
+curl -sS http://localhost:9001/Produits
+curl -i -X POST http://localhost:9001/actuator/refresh
+curl -sS http://localhost:9001/Produits
+```
+
 ### Lancer le projet
 
 1. Utilisez Java 17 et démarrez le [serveur de configuration](https://github.com/aymaneEnnaqadi/config-server).
@@ -40,6 +50,16 @@ Le tag [local-config](https://github.com/aymaneEnnaqadi/microservice-produits/tr
 [Six products in the database, three in the HTTP response · Architecture and design decisions](ARCHITECTURE.md#english)
 
 This REST API uses Spring Boot, Spring Data JPA and H2. At startup, it loads its settings from Spring Cloud Config and inserts six products into an in-memory database.
+
+### Lab 2.2 · Runtime configuration refresh
+
+With both services running, change the limit in the configuration repository and verify the new value on Config Server. Run these commands without restarting the client. Compare the product counts before and after the POST. An empty response array `[]` means the request reported no changed keys.
+
+```sh
+curl -sS http://localhost:9001/Produits
+curl -i -X POST http://localhost:9001/actuator/refresh
+curl -sS http://localhost:9001/Produits
+```
 
 ### Run the project
 
